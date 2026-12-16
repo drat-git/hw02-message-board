@@ -9,12 +9,21 @@ void main() {
     expect(validateEmail(' sam@example.com '), isNull);
   });
 
-  testWidgets('Names cannot be blank or longer than 40 characters', (tester) async {
+  testWidgets('Names cannot be blank or longer than 40 characters', (
+    tester,
+  ) async {
     final key = GlobalKey<FormState>();
     final name = TextEditingController();
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: Form(
-      key: key, child: NameField(controller: name, label: 'First name'),
-    ))));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Form(
+            key: key,
+            child: NameField(controller: name, label: 'First name'),
+          ),
+        ),
+      ),
+    );
     for (final input in ['   ', 'a' * 41, 'Maya']) {
       await tester.enterText(find.byType(TextFormField), input);
       expect(key.currentState!.validate(), input == 'Maya');
