@@ -1,0 +1,53 @@
+rules_version = '2';
+// users/{uid} holds a private name, student role and registration time.
+// messages/{id} holds shared text, author details and server times.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validText(value, limit) {
+      return value is string && value.size() > 0 && value.size() <= limit
+        && value.matches('(?s).*\\S.*');
+    }
+
+    function validUser(data, uid) {
+      return data.keys().hasOnly(['uid', 'firstName', 'lastName', 'role', 'registrationDateTime'])
+        && data.uid == uid && uid.size() <= 128
+        && validText(data.firstName, 40) && validText(data.lastName, 40)
+        && data.role == 'student' && data.registrationDateTime == request.time;
+    }
+
+    match /users/{uid} {
+      allow get: if isOwner(uid);
+      // A second sign-in cannot reset the registration date.
+      allow create: if isOwner(uid) && validUser(request.resource.data, uid);
+    }
+
+    function validMessage(data) {
+      return data.keys().hasOnly(['text', 'authorUid', 'authorName', 'createdAt', 'editedAt'])
+        && validText(data.text, 500) && validText(data.authorName, 40)
+        && validText(data.authorUid, 128) && data.createdAt is timestamp;
+    }
+
+    match /messages/{msgId} {
+      allow read: if signedIn();
+      allow create: if isOwner(request.resource.data.authorUid)
+        && validMessage(request.resource.data)
+        && request.resource.data.authorName ==
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.firstName
+        && !('editedAt' in request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(resource.data.authorUid)
+        && validMessage(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
+        && request.resource.data.editedAt == request.time;
+      allow delete: if isOwner(resource.data.authorUid);
+    }
+  }
+}
