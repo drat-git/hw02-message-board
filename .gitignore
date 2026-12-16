@@ -54,3 +54,4 @@ node_modules/
 *.keystore
 key.properties
 .env*
+/android/.kotlin/
