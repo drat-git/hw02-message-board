@@ -1,1 +1,11 @@
-{"name":"board-rules","private":true,"scripts":{"test":"node rules.test.js"},"devDependencies":{"@firebase/rules-unit-testing":"^6.0.0","firebase":"^13.5.1"}}
+{
+  "name": "board-rules",
+  "private": true,
+  "scripts": {
+    "test": "node rules.test.js"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1"
+  }
+}
