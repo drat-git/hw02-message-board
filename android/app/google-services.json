@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "768328785903",
+    "project_id": "dr-hw02-board-4360",
+    "storage_bucket": "dr-hw02-board-4360.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:768328785903:android:c9b3b9fc065c402725e01a",
+        "android_client_info": {
+          "package_name": "edu.gsu.darsh.message_board"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDfPAxMFjKxswoRoqprm-SGf9yLxvX2j0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
